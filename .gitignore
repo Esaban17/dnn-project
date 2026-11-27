@@ -1,0 +1,12 @@
+# Material del curso (no es parte de la entrega)
+*.pdf
+
+# Datos y pesos: cada notebook los descarga o genera
+data/
+checkpoints/
+
+# Entorno y cachés
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
