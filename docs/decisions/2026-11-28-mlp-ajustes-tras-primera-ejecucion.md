@@ -42,3 +42,6 @@ Esa versión ya evaluó la red grande en test (accuracy 0.725, macro-F1 0.691).
 - Cambiar la regla de selección después de haber visto test con otra red es delicado: se justifica solo con validación y se declara como limitación.
 - La validación se usa para más elecciones (rejilla + 2×2): su métrica es algo más optimista; test sigue usándose una sola vez.
 - 15 entrenamientos en total (9 + 3 + 2 semillas + 1 sin dropout).
+
+## Nota tras la re-ejecución (2026-11-28)
+Con la limpieza estricta y la red mediana, la variación entre semillas medida es ±0.013 de macro-F1 en validación (antes ±0.004 con la red grande). El umbral de 0.01 ya no es "dos veces el ruido" sino del mismo orden. La elección no depende del valor exacto del umbral: las dos candidatas difieren en 0.0016 y la tercera corrida queda a casi 0.04. Con el margen que sugeriría el ruido nuevo (≈ 0.026) el resultado sería el mismo: red mediana y ninguna variante del 2×2 adoptada. El notebook lo declara en D-19 y D-22.
