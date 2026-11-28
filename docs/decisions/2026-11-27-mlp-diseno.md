@@ -1,6 +1,6 @@
 # MLP: diseño del modelo y de los experimentos
 
-- **Estado**: Aceptada
+- **Estado**: Aceptada; criterio de selección, desbalance, variables sesgadas y limpieza reemplazados por [2026-11-28-mlp-ajustes-tras-primera-ejecucion.md](./2026-11-28-mlp-ajustes-tras-primera-ejecucion.md)
 - **Fecha**: 2026-11-27
 - **Feature / PR**: 01-mlp
 - **Decidió**: usuario (las marcadas "orquestador" las tomó el flujo y se le explicaron)
