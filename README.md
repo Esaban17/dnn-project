@@ -13,19 +13,19 @@ Tres arquitecturas de redes neuronales profundas implementadas en PyTorch, cada 
 ## Datasets
 
 ### 1. Spotify Tracks (datos tabulares)
-- **Fuente:** [`maharshipandya/spotify-tracks-dataset`](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) en Hugging Face (licencia BSD). 114,000 canciones de 114 géneros, con features de audio como energía, tempo, valencia y acústica.
+- **Fuente:** [`maharshipandya/spotify-tracks-dataset`](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) en Hugging Face (licencia BSD). 114,000 filas de 114 géneros (una misma canción puede aparecer en varias filas), con features de audio como energía, tempo, valencia y acústica.
 - **Lo que se usa:** 10 géneros (salsa, reggaetón, tango, clásica, heavy metal, hip-hop, jazz, techno, country y k-pop). Se eligió un subconjunto porque entre los 114 géneros hay etiquetas que se solapan (por ejemplo `latin` y `latino`) y solo se dispone de features de audio.
-- **Problemas encontrados:** la misma canción aparece etiquetada en varios géneros y repetida con otro identificador. Tras una limpieza estricta quedan **7,757 canciones**, entre 464 (jazz) y 984 (heavy metal) por género, sin canciones repetidas entre entrenamiento, validación y test según las tres claves de la limpieza (identificador, título + artista y features idénticas). Quedan 7 pares de casi-duplicados que solo difieren en mayúsculas, declarados en el notebook.
+- **Problemas encontrados:** la misma canción aparece etiquetada en varios géneros y repetida con otro identificador. Tras una limpieza estricta quedan **7,757 canciones**, entre 464 (jazz) y 984 (heavy metal) por género, sin canciones repetidas entre entrenamiento, validación y test según las tres claves de la limpieza (identificador, título + artista y features idénticas). Una comprobación hecha fuera del notebook, ignorando mayúsculas en título y artista, encontró 7 pares de casi-duplicados que cruzan particiones; el notebook lo declara como limitación.
 
 ### 2. Coffee Leaf Diseases (imágenes)
 - **Fuente:** [`brainer-fp66/coffee-leaf-diseases`](https://huggingface.co/datasets/brainer-fp66/coffee-leaf-diseases) en Hugging Face. 2,164 fotos de hojas de café en 5 clases: sana, minador, phoma, araña roja y roya. La ficha indica uso académico y educativo, sin licencia formal; las fotos se descargan al ejecutar el notebook y no se redistribuyen en este repositorio.
 - **Por qué este dataset:** el café es un cultivo clave en Guatemala y hay pocas fotos, lo que obliga a trabajar el sobreajuste.
-- **Problemas encontrados:** 24 fotos repetidas, 7 de ellas con dos etiquetas distintas; una clase minoritaria (araña roja); y, sobre todo, que **el fondo de la foto delata la clase**: phoma y minador se fotografiaron casi siempre sobre fondo blanco y araña roja siempre en campo. El notebook mide ese atajo en lugar de ocultarlo.
+- **Problemas encontrados:** 24 fotos cuyo contenido aparece más de una vez, 7 de ellas con dos etiquetas distintas; una clase minoritaria (araña roja); y, sobre todo, que **el fondo de la foto delata la clase**: phoma y minador se fotografiaron casi siempre sobre fondo claro y araña roja casi siempre en campo (115 de sus 116 fotos de entrenamiento). El notebook mide ese atajo en lugar de ocultarlo.
 
 ### 3. Clima diario de Ciudad de Guatemala (serie de tiempo, dataset propio)
-- **Fuente:** armado con la [API de archivo histórico de Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) (datos bajo licencia [CC BY 4.0](https://open-meteo.com/en/licence)), pidiendo el reanálisis **ERA5** del ECMWF. 9,497 días, de 2000 a 2025, con 6 variables diarias: temperatura máxima y mínima, precipitación, viento, humedad y presión.
+- **Fuente:** armado con la [API de archivo histórico de Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) (Open-Meteo publica sus datos bajo [CC BY 4.0](https://open-meteo.com/en/licence) según su página de licencia, consultada el 30 de noviembre de 2026), pidiendo el reanálisis **ERA5** del ECMWF. 9,497 días, de 2000 a 2025, con 6 variables diarias: temperatura máxima y mínima, precipitación, viento, humedad y presión.
 - **Tarea:** con los días anteriores, predecir si mañana lloverá 1 mm o más. Llueve aproximadamente uno de cada cuatro días.
-- **Problemas encontrados:** la fuente por defecto de la API mezcla dos modelos climáticos y produce un salto artificial en 2017 (los días con lluvia pasan de 17% a 53% de un año a otro). El notebook lo muestra comparando ambas fuentes y usa solo ERA5, que es coherente en todo el período. Son datos de reanálisis (modelados), no de una estación física.
+- **Problemas encontrados:** la fuente por defecto de la API combina modelos climáticos distintos según el año y produce un salto artificial en 2017 (los días con lluvia pasan de 17% a 53% de un año a otro). El notebook lo muestra comparando ambas fuentes y usa solo ERA5, que es coherente en todo el período. Son datos de reanálisis (modelados), no de una estación física.
 
 ## Modelos
 
@@ -36,7 +36,7 @@ Tres arquitecturas de redes neuronales profundas implementadas en PyTorch, cada 
 
 ### 2. CNN — enfermedades en hojas de café
 - **Modelo principal (implementación propia):** 4 bloques de convolución 3×3 + batch normalization + ReLU + max pooling, de 16 a 128 filtros, con global average pooling, dropout de 0.3 y una capa final de 5 salidas (98,325 parámetros). Entrenada desde cero con SGD y momentum, sin y con *data augmentation* (volteos, rotación, zoom, brillo y contraste).
-- **Comparación con transfer learning:** ResNet18 pre-entrenada en ImageNet. **Lo pre-entrenado** son todas sus capas convolucionales, que quedan congeladas; **lo entrenado aquí** es únicamente una capa final nueva de 5 salidas (2,565 parámetros).
+- **Comparación con transfer learning:** ResNet18 pre-entrenada en ImageNet. **Lo pre-entrenado** es todo el backbone (convoluciones y batch normalization), que queda congelado; **lo entrenado aquí** es únicamente una capa final nueva de 5 salidas (2,565 parámetros).
 - **Demostración del atajo del fondo:** un baseline que solo ve un marco de 16 píxeles alrededor de la foto, otro que solo conoce el tamaño original de la imagen, mapas de calor Grad-CAM escritos a mano y el acierto separado por tipo de fondo.
 
 ### 3. Redes recurrentes — ¿llueve mañana?
@@ -46,7 +46,7 @@ Tres arquitecturas de redes neuronales profundas implementadas en PyTorch, cada 
 
 ## Resultados principales
 
-Todas las cifras son sobre el conjunto de test, que cada notebook usa una sola vez al final.
+Las tablas son de test: cada notebook lo evalúa una sola vez, en su sección final. Las comparaciones entre arquitecturas y entre ventanas son de validación. Los usos previos de test durante el desarrollo están declarados en cada notebook. La negrita marca el modelo principal de cada notebook, no necesariamente el mejor.
 
 ### MLP
 
@@ -68,9 +68,9 @@ Con tres semillas el macro-F1 es 0.668 ± 0.011. Los géneros mejor reconocidos 
 | Baseline: solo el tamaño original | 0.473 | 0.326 |
 | Clase mayoritaria | 0.241 | 0.078 |
 
-- La ResNet18 queda por encima de la CNN propia, pero el intervalo de confianza de la diferencia incluye el cero: no se declara ganador.
+- La ResNet18 queda por encima de la CNN propia, también en el promedio de tres semillas, pero el intervalo de confianza de la diferencia incluye el cero: no se declara ganador. La comparación no es pareja: la ResNet18 se entrenó sin augmentation.
 - Un modelo que no ve la hoja, solo el borde de la foto, acierta 63%. La CNN lo supera con claridad, pero su error es de 9% en fotos de estudio y de 36% en fotos de campo: su desempeño depende del fondo.
-- La GPU de Apple (MPS) no es determinista: al reejecutar, las cifras de la CNN cambian (entre 81% y 86% de accuracy en siete ejecuciones). El notebook indica qué conclusiones se mantuvieron entre ejecuciones y cuáles no.
+- La GPU de Apple (MPS) no es determinista: al reejecutar, las cifras de la CNN cambian en unos pocos puntos de accuracy, y el recall de araña roja varió entre 0.33 y 0.83 en siete ejecuciones. El notebook indica qué conclusiones se mantuvieron entre ejecuciones y cuáles no.
 
 ### Redes recurrentes
 
@@ -82,8 +82,8 @@ Con tres semillas el macro-F1 es 0.668 ± 0.011. Los géneros mejor reconocidos 
 | Climatología por mes | 0.761 | 0.638 | 0.428 |
 
 - **No se demuestra que la red supere a la persistencia** en la métrica principal: el intervalo de la diferencia en macro-F1 incluye el cero. En accuracy hay una señal débil a favor de la red que depende de la semilla.
-- La RNN simple y la GRU quedan dentro del margen de ruido con ventanas de 14 y 30 días (con 7 días la RNN simple queda algo por encima), y la LSTM quedó por debajo en las tres ventanas. Cada combinación se entrenó con una sola semilla. Las ventanas de 14 y 30 días no aportaron sobre la de 7: la memoria útil de la lluvia se agota en pocos días.
-- En las estimaciones puntuales, la red va mejor que la persistencia en la época lluviosa y peor en la seca, donde casi nunca anuncia lluvia.
+- En validación, la RNN simple y la GRU quedan dentro del margen de ruido con ventanas de 14 y 30 días (con 7 días la RNN simple queda algo por encima), y la LSTM quedó por debajo en las tres ventanas. Cada combinación se entrenó con una sola semilla. Las ventanas de 14 y 30 días no mejoraron a la de 7. Las redes casi no usan los días lejanos y la memoria de la lluvia sin estacionalidad se apaga en una o dos semanas: es una hipótesis compatible con esos datos, no una medición.
+- En las estimaciones puntuales, la red va mejor que la persistencia en la época lluviosa y peor en recall y F1 de lluvia en la seca, donde casi nunca anuncia lluvia.
 
 ## Instalación y ejecución
 
@@ -111,8 +111,8 @@ uv run jupyter nbconvert --to notebook --execute --inplace 01_MLP.ipynb
 
 - Cada notebook descarga sus datos a `data/` la primera vez (no requiere credenciales) y guarda los pesos en `checkpoints/`. Ninguna de las dos carpetas se versiona.
 - El código usa GPU si existe, en este orden: `cuda`, `mps`, `cpu`.
-- Versiones con las que se ejecutó: Python 3.12, PyTorch 2.15, torchvision 0.29, pandas 3.1 y scikit-learn 1.9. `requirements.txt` no fija versiones.
-- Tiempos aproximados en un Mac con Apple Silicon: 2 minutos el MLP, 10 minutos la CNN (más la descarga de 1.6 GB la primera vez) y 1 minuto las redes recurrentes.
+- Versiones con las que se ejecutó: Python 3.12, PyTorch 2.15, torchvision 0.29, pandas 3.1 y scikit-learn 1.9, según el entorno local. `requirements.txt` no fija versiones.
+- Tiempos aproximados en un Mac con Apple Silicon: 2 minutos el MLP, 10 minutos la CNN la primera vez (incluida la descarga de 1.6 GB) y entre 8 y 9 con los datos ya descargados y 1 minuto las redes recurrentes.
 
 ## Estructura del repositorio
 
@@ -129,10 +129,10 @@ REVIEW.md           Reglas con las que se revisó cada cambio
 ## Conclusiones y aprendizajes
 
 - **Un baseline simple es la vara de medir.** El MLP supera a la regresión logística por unos 7 puntos de accuracy, pero la mejor red recurrente no logra demostrar ventaja sobre "mañana igual que hoy". Sin baselines, un 83% de accuracy habría parecido un buen resultado.
-- **Los datos esconden más problemas que el modelo.** En los tres datasets apareció algo que habría inflado o invalidado los resultados: canciones duplicadas entre particiones, un fondo que delata la clase y una fuente de datos que cambia de modelo en 2017. Encontrarlos fue una parte central del trabajo.
+- **Los datos esconden más problemas que el modelo.** En los tres datasets apareció algo que infla o distorsiona los resultados: canciones duplicadas entre particiones y una fuente de datos que cambia de modelo en 2017, que se corrigieron, y un fondo que delata la clase, que se midió pero no se neutralizó y sigue dentro del 82% de la CNN. Encontrarlos fue una parte central del trabajo.
 - **Un número alto no prueba que el modelo aprendió lo correcto.** La CNN acierta 82%, pero un clasificador que solo mira el borde de la foto acierta 63%. Medir el atajo fue más informativo que el accuracy.
-- **Una sola ejecución engaña.** El resultado cambia con la semilla (±0.01 de macro-F1 en el MLP) y, en GPU, incluso con la misma semilla. Repetir con varias semillas y reportar intervalos evitó conclusiones que eran ruido, como declarar ganadora a la red más grande.
-- **El modelo más complejo no siempre gana.** La red mediana empató con una 14 veces más grande, y ni la GRU ni la LSTM mejoraron a la RNN simple, que tiene entre 3 y 4 veces menos parámetros. Cuando la diferencia cabe dentro del ruido, conviene quedarse con el modelo más simple.
+- **Una sola ejecución engaña.** El resultado cambia con la semilla (±0.01 de macro-F1 en el MLP) y, en GPU, incluso con la misma semilla. Medir la variación entre semillas y los intervalos evitó tomar como resultado diferencias que no se distinguen del ruido: en el MLP, la red grande superaba a la mediana por 0.002 de macro-F1 en validación, y en la CNN no se declaró ganador frente a la ResNet18.
+- **El modelo más complejo no siempre gana.** La red mediana empató con una 14 veces más grande, y ni la GRU ni la LSTM mejoraron a la RNN simple más allá del ruido (en validación, con una semilla por combinación), y tienen entre 3 y 4 veces más parámetros. Cuando la diferencia cabe dentro del ruido, conviene quedarse con el modelo más simple.
 - **El optimizador condiciona el trabajo.** Con SGD hubo que buscar el learning rate: en el MLP, con 0.001 ninguna red terminó de converger en 200 épocas. En las redes recurrentes se usó Adam con su valor por defecto, sin búsqueda. No es una comparación directa, porque son tareas distintas.
 - **El conjunto de test se gasta.** Mirarlo antes de tiempo, aunque sea para motivar un experimento, contamina la evaluación. Donde ocurrió, quedó declarado en el notebook correspondiente.
 

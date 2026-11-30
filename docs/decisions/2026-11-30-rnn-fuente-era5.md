@@ -43,3 +43,6 @@ Pedir a la API un solo modelo, `models=era5`, para todo 2000–2025. El notebook
 - **Lecturas redactadas tras ejecutar**: el implementador ejecutó el notebook completo tres veces antes de redactar, así que vio resultados de test antes de escribir las lecturas, sin cambiar reglas ni hiperparámetros. El usuario lo aceptó; queda declarado en el notebook.
 - **Contraste de recorte de gradiente**: con ERA5 el gradiente no se disparó ni con ventana 30 y el contraste salió idéntico. Se reporta así; no se diseñó un experimento nuevo para forzar el efecto.
 - **Pendiente menor conocido**: la tabla de problemas del EDA (celda de código) sigue diciendo que la celda de ERA5 está "a 1,493 m"; esa cifra es probablemente la elevación del punto consultado. El texto de alrededor lo aclara; corregir la tabla exige reejecutar.
+
+## Licencia de los datos (consultada el 2026-11-30)
+Según las páginas de Open-Meteo de [licencia](https://open-meteo.com/en/licence) y [términos](https://open-meteo.com/en/terms), los datos de la API se publican bajo CC BY 4.0 (uso y redistribución con atribución y enlace a la licencia) y la API gratuita es solo para uso no comercial, con menos de 10,000 llamadas al día. Un proyecto de curso que hace dos llamadas cumple ambas condiciones. El notebook no verifica la licencia; cita a Open-Meteo como fuente.
