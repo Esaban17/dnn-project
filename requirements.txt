@@ -3,6 +3,7 @@ torchvision
 numpy
 pandas
 pyarrow
+pillow
 matplotlib
 seaborn
 scikit-learn
