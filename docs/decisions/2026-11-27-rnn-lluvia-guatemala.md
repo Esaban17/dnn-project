@@ -1,6 +1,6 @@
 # RNN: ¿llueve mañana en Ciudad de Guatemala? con datos de Open-Meteo
 
-- **Estado**: Aceptada
+- **Estado**: Aceptada; la fuente de datos (modelo por defecto de la API) fue reemplazada por [2026-11-30-rnn-fuente-era5.md](./2026-11-30-rnn-fuente-era5.md)
 - **Fecha**: 2026-11-27
 - **Feature / PR**: 03-rnn
 - **Decidió**: usuario
