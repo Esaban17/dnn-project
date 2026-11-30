@@ -52,3 +52,12 @@ Al explorar las fotos de café se midió (en la partición de test) que el fondo
 - El accuracy final se interpreta con cautela: parte puede venir del fondo.
 - La comparación CNN propia vs. ResNet no es del todo pareja (una usa augmentation y la otra features precalculadas sin augmentation); se declara.
 - El atajo se detectó midiendo en test durante la exploración; no motivó ninguna elección de modelo, pero se declara.
+
+## Confirmado por el usuario tras la revisión (2026-11-30)
+La primera versión del notebook fue aprobada por el revisor, que pidió confirmar varios puntos que el spec no fijaba. El usuario los aceptó tal como están:
+- **Orientación EXIF sin aplicar.** Las fotos se decodifican tal cual; las guardadas de lado se quedan de lado (en train, todas las de Red Spider Mite y la mayoría de las Healthy). Es otra pista de cámara ligada a la clase y queda como limitación, coherente con "medir el atajo, no neutralizarlo". Alternativa descartada: enderezarlas, que obliga a regenerar el caché y reentrenar todo.
+- **Umbral de "fondo claro" por Otsu**, calculado con train, para separar fotos de estudio y de campo. Alternativas: umbral fijo o k-means de 2 grupos.
+- **Usos de test fuera del notebook, declarados**: en un prototipo se miró la fracción de fondo claro por clase en test para comprobar el umbral, y se añadieron tablas de reporte tras ver cifras de test de ejecuciones previas. No cambiaron modelo, hiperparámetros ni reglas.
+- **No determinismo de MPS: se declara, sin segunda iteración.** En siete ejecuciones el learning rate elegido alternó entre 0.01 y 0.1 y el recall de Red Spider Mite en test varió entre 0.33 y 0.83. El notebook dice qué conclusiones se repitieron. Alternativas descartadas por tiempo: elegir el learning rate con 3 semillas, o además subir el tope de 40 épocas (varios entrenamientos llegan al tope sin converger).
+- **Convenciones de implementación**: zoom 0.8–1.0 como fracción del área, relleno por reflejo al rotar y convoluciones sin sesgo (la batch norm ya tiene el suyo).
+- **`pillow`** se importa y no figuraba en `requirements.txt` (llega con torchvision y matplotlib); se agrega al cerrar el proyecto.
