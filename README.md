@@ -70,7 +70,7 @@ Con tres semillas el macro-F1 es 0.668 ± 0.011. Los géneros mejor reconocidos 
 
 - La ResNet18 queda por encima de la CNN propia, pero el intervalo de confianza de la diferencia incluye el cero: no se declara ganador.
 - Un modelo que no ve la hoja, solo el borde de la foto, acierta 63%. La CNN lo supera con claridad, pero su error es de 9% en fotos de estudio y de 36% en fotos de campo: su desempeño depende del fondo.
-- La GPU de Apple (MPS) no es determinista: al reejecutar, las cifras de la CNN cambian (entre 81% y 86% de accuracy en siete ejecuciones). El notebook indica qué conclusiones se mantuvieron en todas.
+- La GPU de Apple (MPS) no es determinista: al reejecutar, las cifras de la CNN cambian (entre 81% y 86% de accuracy en siete ejecuciones). El notebook indica qué conclusiones se mantuvieron entre ejecuciones y cuáles no.
 
 ### Redes recurrentes
 
