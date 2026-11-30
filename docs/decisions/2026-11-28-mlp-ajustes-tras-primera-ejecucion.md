@@ -9,7 +9,7 @@
 La primera versión del notebook (commit `1a5fb21`, aprobada por el revisor) dejó cuatro hechos medidos:
 - La red grande (180,874 parámetros) ganó a la mediana (12,746) por 0.004 de macro-F1 en validación, lo mismo que varía el resultado entre semillas (±0.004).
 - 5 de las 10 features continuas tienen sesgo fuerte (|skewness| > 1; `duration_ms` 7.6).
-- Jazz tiene recall 0.33 y reggaeton 0.48.
+- Jazz tiene recall 0.33 y reggaeton 0.48 (medidos en test de esa versión: la idea de probar pesos por clase nació de mirar test; no se adoptó, así que no afectó al modelo final).
 - Quedaban 15 canciones cuyo nombre + artista aparecía en otro género con distinto `track_id`, y 22 grabaciones con audio idéntico repartidas entre train y validación/test (misma canción con título o artista escrito distinto).
 
 Esa versión ya evaluó la red grande en test (accuracy 0.725, macro-F1 0.691).
@@ -44,4 +44,4 @@ Esa versión ya evaluó la red grande en test (accuracy 0.725, macro-F1 0.691).
 - 15 entrenamientos en total (9 + 3 + 2 semillas + 1 sin dropout).
 
 ## Nota tras la re-ejecución (2026-11-28)
-Con la limpieza estricta y la red mediana, la variación entre semillas medida es ±0.013 de macro-F1 en validación (antes ±0.004 con la red grande). El umbral de 0.01 ya no es "dos veces el ruido" sino del mismo orden. La elección no depende del valor exacto del umbral: las dos candidatas difieren en 0.0016 y la tercera corrida queda a casi 0.04. Con el margen que sugeriría el ruido nuevo (≈ 0.026) el resultado sería el mismo: red mediana y ninguna variante del 2×2 adoptada. El notebook lo declara en D-19 y D-22.
+Con la limpieza estricta y la red mediana, la variación entre semillas medida es ±0.013 de macro-F1 en validación (antes ±0.004 con la red grande). El umbral de 0.01 ya no es "dos veces el ruido" sino del mismo orden. La elección no depende del valor exacto del umbral: las dos candidatas difieren en 0.0016 y la tercera corrida queda a casi 0.04. Con el margen que sugeriría el ruido nuevo (≈ 0.026) el resultado sería el mismo: red mediana y ninguna variante del 2×2 adoptada. El notebook lo anticipa en D-19 y D-22 y lo declara en 5.5, 5.6 y la sección 7.
