@@ -113,8 +113,8 @@ Es una tarea de generación, así que no hay accuracy ni matriz de confusión: s
 - **El modelo supera a los n-gramas más allá del ruido.** En validación, con tres semillas, la loss es 1.8167 ± 0.0007 nats frente a 2.3549 del mejor baseline (diferencia de 0.5382; el ruido entre semillas es 0.0015). En test, con la semilla 42, la diferencia es de 0.5460. En test acierta el siguiente carácter el 46.3% de las veces con su primera opción.
 - **El modelo usa el género.** Con el género barajado, la loss de validación sube +0.1573 ± 0.0036 nats (diferencia pareada, tres semillas; ruido 0.0072). En test, con la semilla 42, sube +0.1541.
 - **Quitar el positional encoding empeora la loss de validación:** 1.9110 frente a 1.8174 con la semilla 42 (+0.0936 nats; ruido 0.0015). Es una sola corrida sin positional encoding: no es una diferencia pareada y el ruido de esa variante no se midió.
-- **Lo generado es en su mayoría nuevo, pero con palabras inventadas.** De 1,000 títulos generados con temperatura 1.0, el 97.4% no está en entrenamiento ni por título base, y el 7.4% es copia casi literal de un título de entrenamiento, frente al 16.5% de 1,000 títulos reales de validación con la misma medida. A cambio, 815 de los 1,000 tienen al menos una palabra que no aparece en entrenamiento. Nadie evaluó si los títulos tienen sentido. Algunos ejemplos, tal como salen (el primero generado de cada género): 'Que Te Tantame De Ti' (salsa), 'Un Ragma En Te La - Remasterizado' (tango), 'Vibral Feeling' (techno), "I'll Getter's Not Thing" (jazz).
-- **Salvedades.** Los cuatro entrenamientos corrieron los 6,000 pasos sin que actuara la parada temprana. Las cifras varían entre el segundo y el cuarto decimal de una ejecución a otra. Durante la construcción el notebook completo se ejecutó diez veces y cada ejecución evaluó test una vez; el umbral del alfabeto se subió de 98% a 99% después de una primera versión. El notebook lo declara.
+- **Lo generado es en su mayoría nuevo, pero con palabras inventadas.** De 1,000 títulos generados con temperatura 1.0, el 97.4% no está en entrenamiento ni por título base, y el 7.4% es copia casi literal de un título de entrenamiento, con una medida aproximada que puede subestimar las copias, frente al 16.5% de 1,000 títulos reales de validación con la misma medida. A cambio, 815 de los 1,000 tienen al menos una palabra que no aparece en entrenamiento. Nadie evaluó si los títulos tienen sentido. Algunos ejemplos, tal como salen (el primero generado de cada género): 'Que Te Tantame De Ti' (salsa), 'Un Ragma En Te La - Remasterizado' (tango), 'Vibral Feeling' (techno), "I'll Getter's Not Thing" (jazz).
+- **Salvedades.** Los cuatro entrenamientos corrieron los 6,000 pasos sin que actuara la parada temprana. Algunas cifras varían entre el segundo y el cuarto decimal de una ejecución a otra (por ejemplo, la perplejidad media de validación, 6.151 o 6.152); las de la tabla de test y las val loss de los cuatro entrenamientos coincidieron en todas las ejecuciones comparadas de esta versión. Durante la construcción el notebook completo se ejecutó diez veces y cada ejecución evaluó test una vez; el umbral del alfabeto se subió de 98% a 99% después de una primera versión que ya había evaluado test. El notebook lo declara.
 
 ## Instalación y ejecución
 
@@ -148,14 +148,14 @@ uv run jupyter nbconvert --to notebook --execute --inplace 01_MLP.ipynb
 ## Estructura del repositorio
 
 ```
-01_MLP.ipynb        MLP: género musical
-02_CNN.ipynb        CNN: enfermedades en hojas de café
-03_RNN.ipynb        RNN, LSTM y GRU: lluvia en Ciudad de Guatemala
+01_MLP.ipynb          MLP: género musical
+02_CNN.ipynb          CNN: enfermedades en hojas de café
+03_RNN.ipynb          RNN, LSTM y GRU: lluvia en Ciudad de Guatemala
 04_Transformer.ipynb  Transformer (mini-GPT): títulos de canciones por género (punto extra)
-requirements.txt    Dependencias
-docs/decisions/     Una nota por cada decisión de diseño, con su porqué y sus alternativas
-docs/specs/         Requerimientos y criterios de aceptación de cada notebook
-REVIEW.md           Reglas con las que se revisó cada cambio
+requirements.txt      Dependencias
+docs/decisions/       Una nota por cada decisión de diseño, con su porqué y sus alternativas
+docs/specs/           Requerimientos y criterios de aceptación de cada notebook
+REVIEW.md             Reglas con las que se revisó cada cambio
 ```
 
 ## Conclusiones y aprendizajes
