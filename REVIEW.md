@@ -23,6 +23,8 @@ Qué **no** marcar como hallazgo: estilo de código, nombres de variables, elecc
 | R07 | Código que carga datos | Se descargan de una fuente pública sin credenciales; no se versionan datos, checkpoints ni llaves | Decisión de entorno |
 | R08 | Celdas markdown de modelo, entrenamiento o preprocesamiento | Cada decisión de diseño dice qué se eligió, por qué y cuál era la alternativa, en español | Requisito del usuario |
 | R09 | Uso de pesos pre-entrenados | El notebook dice explícitamente qué parte es pre-entrenada y qué se implementó | Enunciado: FAQ de transfer learning |
+| R10 | Cambia `README.md` o una celda markdown de lectura, análisis o conclusiones | Cada cifra y cada afirmación de resultado se rastrea a una salida guardada (o a `docs/decisions/` si es historia del proyecto); no se declara ganador si el intervalo de la diferencia incluye 0; se dice si la comparación es de validación o de test y con cuántas semillas; ningún "siempre", "todos" o "ninguno" que una salida contradiga | PR #3 (ronda 1 rechazada) y PR #5 (rondas 1 y 2 rechazadas) |
+| R11 | Cambia `README.md` | El cambio pasó por revisión contra las salidas de los notebooks antes del merge, aunque sea solo documentación; el veredicto y su SHA figuran en el PR | PR #4 (mergeado sin revisión; corregido en PR #5) |
 
 ## Historial de poda
 - (sin podas)

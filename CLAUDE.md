@@ -15,6 +15,8 @@ Repo de un curso: tres notebooks de PyTorch (`01_MLP.ipynb`, `02_CNN.ipynb`, `03
 
 Ver `docs/decisions/2026-11-27-flujo-adaptado-notebooks.md`. Un branch y un PR por notebook. No hay CI: el merge lo aprueba el usuario.
 
+El `README.md` y cualquier texto que cite resultados también pasan por `spec-reviewer` antes del merge (regla R11 de `REVIEW.md`): las cifras y afirmaciones se copian de las salidas guardadas, no se parafrasean de memoria.
+
 ## Verificación local
 
 Sustituye al E2E con Playwright: ejecutar el notebook completo desde un kernel limpio y guardar las salidas.
