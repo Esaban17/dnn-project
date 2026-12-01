@@ -45,5 +45,11 @@ Las fijó el implementador antes de ejecutar (o el orquestador en el encargo) y 
 
 ## Consecuencias
 - El notebook se regenera y se reejecuta; todas las cifras cambian y las lecturas se reescriben a partir de las salidas nuevas.
-- La tabla de embeddings y la capa de salida crecen (193 caracteres en vez de 92); 52 caracteres del alfabeto aparecen menos de 100 veces en train y 15 no tienen ningún ejemplo tras la exclusión.
+- La tabla de embeddings y la capa de salida crecen (193 caracteres en vez de 92). Contando antes de la exclusión, 52 caracteres del alfabeto aparecen menos de 100 veces en los pares de train; después de la exclusión son 98 (83 con 1 a 99 apariciones y 15 sin ningún ejemplo).
 - La parte del diseño que descartaba "ampliar el alfabeto" queda reemplazada: entran letras cirílicas, kana y algunos caracteres chinos frecuentes, con pocos ejemplos cada uno.
+
+## Resultado de la reejecución (misma fecha)
+- La versión con 99% se ejecutó completa tres veces desde un kernel limpio (siete ejecuciones en total contando las cuatro de la versión con 98%; cada una evalúa test una vez). Tiempo total: 603, 604 y 636 s.
+- **Las cifras de esta versión no se repiten exactamente** entre ejecuciones, a diferencia de la anterior: cambian en el cuarto decimal (por ejemplo la perplejidad media de validación, 6.152 o 6.151) y, en una ejecución, 1 de los 1,000 títulos generados con T = 1.0. Las cifras de test coincidieron en las tres y ninguna conclusión cambia. El notebook lo declara en la sección 7.
+- **Ejecución guardada: la segunda** (implementador). Es la primera hecha con el código final; la primera tenía otra lista de fuentes y avisos en sus salidas. No se eligió por sus resultados. Alternativa: guardar la primera, lo que exigía injertar texto sobre otro código sin reejecutar.
+- **Fuente de respaldo "Arial Unicode MS"** en las figuras (implementador), para que los kana y caracteres chinos del alfabeto no salgan como huecos. Es solo presentación; en una máquina sin esa fuente vuelven los avisos de matplotlib.
