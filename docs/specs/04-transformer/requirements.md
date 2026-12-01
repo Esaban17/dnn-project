@@ -138,6 +138,8 @@ Estos valores sustituyen a las recomendaciones de la sección A de abajo. Detall
 | PD-5 Copia casi literal | (a) Distancia de edición normalizada ≤ 0.2 sobre el título base en minúsculas, con preselección de 50 candidatos por trigramas, sobre 100 generados por cada uno de los 10 géneros del notebook 1; umbral fijado antes de mirar resultados, histograma de distancias y la misma medida en 1,000 títulos reales de validación | orquestador |
 | PD-6 Dispositivo | (a) `cuda → mps → cpu`; al menos 2 ejecuciones completas para declarar si las cifras se repiten y qué conclusiones se mantienen. Si las cifras cambian entre ejecuciones, se reporta al orquestador como decisión pendiente | orquestador |
 
+**Ajustes tras la primera ejecución (2026-12-01)**, detalle en `docs/decisions/2026-12-01-transformer-ajustes-tras-primera-ejecucion.md`. Donde este documento diga 98% para el alfabeto, vale **99%** (decisión del usuario: 193 caracteres, con la ñ dentro); PD-4 quedó en (b), 3 semillas con PE y 1 sin PE, y la diferencia de la ablación no se describe como pareada (decisión del usuario); el notebook declara el cambio de umbral posterior a una versión que ya había evaluado test.
+
 Preguntas abiertas resueltas: Q-1 ADR registrado; Q-2 la nota a R06 (la matriz de confusión aplica solo a clasificación) ya está en `REVIEW.md` de `main`, junto con R10 y R11; Q-3 `README.md` y `CLAUDE.md` se actualizan al cerrar, en su propio PR y con revisión (R11).
 
 ## Puntos de decisión abiertos
