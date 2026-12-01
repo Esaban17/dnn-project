@@ -49,7 +49,26 @@ Las fijó el implementador antes de ejecutar (o el orquestador en el encargo) y 
 - La parte del diseño que descartaba "ampliar el alfabeto" queda reemplazada: entran letras cirílicas, kana y algunos caracteres chinos frecuentes, con pocos ejemplos cada uno.
 
 ## Resultado de la reejecución (misma fecha)
-- La versión con 99% se ejecutó completa tres veces desde un kernel limpio (siete ejecuciones en total contando las cuatro de la versión con 98%; cada una evalúa test una vez). Tiempo total: 603, 604 y 636 s.
-- **Las cifras de esta versión no se repiten exactamente** entre ejecuciones, a diferencia de la anterior: cambian en el cuarto decimal (por ejemplo la perplejidad media de validación, 6.152 o 6.151) y, en una ejecución, 1 de los 1,000 títulos generados con T = 1.0. Las cifras de test coincidieron en las tres y ninguna conclusión cambia. El notebook lo declara en la sección 7.
+- La versión con 99% se ejecutó completa tres veces desde un kernel limpio (siete ejecuciones en total contando las cuatro de la versión con 98%; cada una evalúa test una vez). Tiempo total medido desde fuera con `nbconvert`: 603, 604 y 636 s; la ejecución guardada imprime 601 s en su última celda.
+- **Las cifras de esta versión no se repiten exactamente** entre ejecuciones, a diferencia de la anterior. Lo que cambió entre las tres:
+  - la desviación de los bits por carácter entre semillas: 0.0010 o 0.0011;
+  - la perplejidad media de validación: 6.152 o 6.151 (tercer decimal);
+  - la loss media de dos de los títulos de mayor loss de la figura de 6.2: 6.69 o 6.70, y 6.35, 6.36 o 6.37;
+  - en la tercera ejecución, 1 de los 1,000 títulos generados con T = 1.0 (el quinto de classical en la tabla de 6.3), con lo que el largo medio pasó de 17.5 a 17.6 y dos tramos del histograma de distancias se movieron 0.1 puntos.
+  
+  Todo lo demás coincidió en las tres, incluidas las val loss de los cuatro entrenamientos y todas las cifras de test. Ninguna conclusión cambia.
 - **Ejecución guardada: la segunda** (implementador). Es la primera hecha con el código final; la primera tenía otra lista de fuentes y avisos en sus salidas. No se eligió por sus resultados. Alternativa: guardar la primera, lo que exigía injertar texto sobre otro código sin reejecutar.
 - **Fuente de respaldo "Arial Unicode MS"** en las figuras (implementador), para que los kana y caracteres chinos del alfabeto no salgan como huecos. Es solo presentación; en una máquina sin esa fuente vuelven los avisos de matplotlib.
+
+## Otros datos de la construcción que el notebook cita
+- **Tiempo por paso** (prueba de tiempo previa del implementador, fuera del notebook): unos 85 ms en CPU frente a unos 18 ms en MPS; un entrenamiento de 6,000 pasos tardaría unos 8.5 minutos en CPU.
+- **Pruebas de depuración**: se hicieron con menos pasos y con validación en el lugar de test. En una de ellas, la figura de 6.2 leyó por error las etiquetas de género de 16 filas de test para rotularse, sin calcular nada con ellas.
+- **Ejecución de verificación del revisor** (ronda 1, sobre una copia fuera del repo, 608 s): evaluó test una vez más (octava evaluación en total) y no motivó ninguna decisión de diseño. Reprodujo las val loss, las cifras de test y las conclusiones; cambiaron solo las cifras ya listadas como variables (perplejidad 6.152, loss 6.70, largo medio 17.6 y dos tramos del histograma), y en esa ejecución el título generado que cambió no fue el quinto de classical: cuál cambia varía entre ejecuciones.
+
+## Correcciones tras la revisión (ronda 1, misma fecha)
+- La revisión rechazó el commit `31331cf` sin encontrar fugas ni errores del modelo: cuatro defectos de texto (una cifra de la versión anterior, diferencias entre ejecuciones sin registro, comparaciones que no decían "validación" y dos afirmaciones más amplias que las salidas) y un assert que pedía el spec y faltaba (que el softmax del modelo suma 1 sobre el soporte).
+- **Assert y reejecución** (usuario). La alternativa, que recomendaba el orquestador, era eximirlo por cumplirse por construcción y no reejecutar; el usuario prefirió cumplir el spec al pie de la letra.
+- **Cambios de código de esta vuelta, sin efecto de diseño**: los asserts del softmax (en las comprobaciones del modelo y en la evaluación), la impresión del puesto y las apariciones en train de los caracteres de los 4 títulos de mayor loss, y un comentario.
+- **Ejecuciones de esta vuelta**: dos con el código final. La guardada tardó 591 s medidos con `nbconvert` (587 s según su última celda); la segunda, sobre una copia fuera del repo y solo para comparar, 584 s. Suman **diez ejecuciones completas y diez evaluaciones de test** (4 con 98%, 3 con 99% antes de la revisión, 1 de verificación durante la revisión y estas 2).
+- **Diferencias entre las dos de esta vuelta**: la desviación de los bits por carácter entre semillas (0.0011 en la guardada, 0.0010 en la copia) y la loss media del título '好き好き好き' (6.69 y 6.70). No cambió ningún título generado; coincidieron las val loss, todas las cifras de test y las tablas de novedad y temperatura.
+- **Ejecución guardada: la primera de esta vuelta.** Las lecturas se ajustaron a sus salidas y se insertaron sin volver a ejecutar. Su perplejidad media de validación es 6.152.
