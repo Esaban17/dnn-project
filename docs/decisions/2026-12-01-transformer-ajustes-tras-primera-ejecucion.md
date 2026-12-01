@@ -49,7 +49,7 @@ Las fijó el implementador antes de ejecutar (o el orquestador en el encargo) y 
 - La parte del diseño que descartaba "ampliar el alfabeto" queda reemplazada: entran letras cirílicas, kana y algunos caracteres chinos frecuentes, con pocos ejemplos cada uno.
 
 ## Resultado de la reejecución (misma fecha)
-- La versión con 99% se ejecutó completa tres veces desde un kernel limpio (siete ejecuciones en total contando las cuatro de la versión con 98%; cada una evalúa test una vez). Tiempo total medido desde fuera con `nbconvert`: 603, 604 y 636 s; la ejecución guardada imprime 601 s en su última celda.
+- La versión con 99% se ejecutó completa tres veces desde un kernel limpio (siete ejecuciones en total contando las cuatro de la versión con 98%; cada una evalúa test una vez). Tiempo total medido desde fuera con `nbconvert`: 603, 604 y 636 s; la segunda, que fue la guardada en el commit `31331cf`, imprime 601 s en su última celda.
 - **Las cifras de esta versión no se repiten exactamente** entre ejecuciones, a diferencia de la anterior. Lo que cambió entre las tres:
   - la desviación de los bits por carácter entre semillas: 0.0010 o 0.0011;
   - la perplejidad media de validación: 6.152 o 6.151 (tercer decimal);
@@ -57,7 +57,7 @@ Las fijó el implementador antes de ejecutar (o el orquestador en el encargo) y 
   - en la tercera ejecución, 1 de los 1,000 títulos generados con T = 1.0 (el quinto de classical en la tabla de 6.3), con lo que el largo medio pasó de 17.5 a 17.6 y dos tramos del histograma de distancias se movieron 0.1 puntos.
   
   Todo lo demás coincidió en las tres, incluidas las val loss de los cuatro entrenamientos y todas las cifras de test. Ninguna conclusión cambia.
-- **Ejecución guardada: la segunda** (implementador). Es la primera hecha con el código final; la primera tenía otra lista de fuentes y avisos en sus salidas. No se eligió por sus resultados. Alternativa: guardar la primera, lo que exigía injertar texto sobre otro código sin reejecutar.
+- **Ejecución guardada en el commit `31331cf`: la segunda** (implementador). La ejecución guardada hoy es otra, posterior: ver "Correcciones tras la revisión". Es la primera hecha con el código final; la primera tenía otra lista de fuentes y avisos en sus salidas. No se eligió por sus resultados. Alternativa: guardar la primera, lo que exigía injertar texto sobre otro código sin reejecutar.
 - **Fuente de respaldo "Arial Unicode MS"** en las figuras (implementador), para que los kana y caracteres chinos del alfabeto no salgan como huecos. Es solo presentación; en una máquina sin esa fuente vuelven los avisos de matplotlib.
 
 ## Otros datos de la construcción que el notebook cita
@@ -72,3 +72,4 @@ Las fijó el implementador antes de ejecutar (o el orquestador en el encargo) y 
 - **Ejecuciones de esta vuelta**: dos con el código final. La guardada tardó 591 s medidos con `nbconvert` (587 s según su última celda); la segunda, sobre una copia fuera del repo y solo para comparar, 584 s. Suman **diez ejecuciones completas y diez evaluaciones de test** (4 con 98%, 3 con 99% antes de la revisión, 1 de verificación durante la revisión y estas 2).
 - **Diferencias entre las dos de esta vuelta**: la desviación de los bits por carácter entre semillas (0.0011 en la guardada, 0.0010 en la copia) y la loss media del título '好き好き好き' (6.69 y 6.70). No cambió ningún título generado; coincidieron las val loss, todas las cifras de test y las tablas de novedad y temperatura.
 - **Ejecución guardada: la primera de esta vuelta.** Las lecturas se ajustaron a sus salidas y se insertaron sin volver a ejecutar. Su perplejidad media de validación es 6.152.
+- **Ronda 2 de la revisión** (commit `63dd8c2`): confirmó resueltos los cinco hallazgos y rechazó por una frase nueva de la sección 7, que decía que las diferencias entre ejecuciones están "en el tercer o cuarto decimal" cuando la loss de dos títulos de 6.2 varía en el segundo (6.69 o 6.70; 6.35, 6.36 o 6.37). La frase venía del encargo del orquestador, escrita de memoria. Se corrigió a "entre el segundo y el cuarto decimal", solo texto y sin reejecutar (usuario: corregir y revisar otra vez). No hubo ejecuciones nuevas: siguen siendo diez.
