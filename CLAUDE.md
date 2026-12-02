@@ -1,6 +1,6 @@
 # Proyecto Final DS405 — Deep Learning
 
-Repo de un curso: tres notebooks de PyTorch (`01_MLP.ipynb`, `02_CNN.ipynb`, `03_RNN.ipynb`) en la raíz, más `README.md`. La rúbrica está en el PDF del enunciado (local, no versionado).
+Repo de un curso: cuatro notebooks de PyTorch en la raíz (`01_MLP.ipynb`, `02_CNN.ipynb`, `03_RNN.ipynb` y `04_Transformer.ipynb`, el punto extra), más `README.md`. La rúbrica está en el PDF del enunciado (local, no versionado).
 
 ## Reglas del proyecto
 
